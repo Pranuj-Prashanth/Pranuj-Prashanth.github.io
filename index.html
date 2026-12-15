@@ -4,7 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pranuj Prashanth - Electrical Engineering portfolio featuring RTL design, FPGA, CMOS VLSI, and embedded systems.">
+
+  <meta name="description"
+    content="Pranuj Prashanth - Electrical Engineering portfolio featuring RTL design, FPGA development, CMOS VLSI, and embedded systems.">
 
   <title>Pranuj Prashanth | Electrical Engineer</title>
 
@@ -175,6 +177,10 @@
       font-size: 14px;
     }
 
+    .card strong {
+      color: var(--text);
+    }
+
     .tag {
       color: var(--accent);
       font-size: 12px;
@@ -182,12 +188,23 @@
       letter-spacing: 1px;
     }
 
-    .experience-card {
-      margin-bottom: 20px;
+    .project-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      margin: 16px 0;
+      border: 1px solid var(--border);
     }
 
-    .experience-card p strong {
-      color: var(--text);
+    .project-details {
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .project-details p {
+      margin: 8px 0;
     }
 
     footer {
@@ -217,6 +234,10 @@
       .container {
         padding: 0 20px;
       }
+
+      .card {
+        padding: 20px;
+      }
     }
   </style>
 </head>
@@ -240,8 +261,9 @@
 
   <main>
 
-    <!-- HOME SECTION -->
+    <!-- HOME -->
     <div class="container hero">
+
       <div class="eyebrow">
         ELECTRICAL ENGINEERING · VLSI · DIGITAL DESIGN
       </div>
@@ -254,12 +276,13 @@
       <p class="intro">
         I'm Pranuj Prashanth, an M.S. Electrical
         Engineering student at California State
-        University, Fullerton, with experience in
-        RTL design, CMOS VLSI, FPGA development,
+        University, Fullerton, with experience
+        in RTL design, CMOS VLSI, FPGA development,
         and embedded systems.
       </p>
 
       <div class="buttons">
+
         <a class="btn" href="#projects">
           Explore My Projects
         </a>
@@ -280,37 +303,37 @@
         >
           LinkedIn
         </a>
+
       </div>
     </div>
 
-    <!-- ABOUT SECTION -->
+    <!-- ABOUT -->
     <section id="about" class="container">
       <h2>About Me</h2>
 
       <p>
-        I am an Electrical Engineering graduate
-        student specializing in digital circuit
-        design, VLSI, and embedded hardware
-        development.
+        I am an Electrical Engineering graduate student
+        with interests in digital circuit design,
+        VLSI, and embedded hardware development.
       </p>
 
       <p>
         My academic and professional experience
         includes Verilog RTL design, functional
         verification, FPGA implementation,
-        transistor-level CMOS simulation, PCB
-        development, and ARM Cortex-M programming.
+        transistor-level CMOS simulation,
+        PCB development, and ARM Cortex-M programming.
       </p>
 
       <p>
-        I enjoy understanding how electronic
-        systems work from the transistor level
-        to complete hardware and firmware
-        integration.
+        I enjoy working across hardware design,
+        simulation, testing, and system integration
+        to understand how electronic systems
+        operate from the circuit level upward.
       </p>
     </section>
 
-    <!-- TECHNICAL SKILLS SECTION -->
+    <!-- TECHNICAL SKILLS -->
     <section id="skills" class="container">
       <h2>Technical Skills</h2>
 
@@ -347,112 +370,191 @@
           <h3>Hardware & Interfaces</h3>
           <p>
             KiCad, PCB Design, Board Bring-Up,
-            Oscilloscope, Logic Analyzer, JTAG/SWD,
-            UART, SPI, I2C, CAN, GPIO
+            Oscilloscope, Logic Analyzer,
+            JTAG/SWD, UART, SPI, I2C, CAN, GPIO
           </p>
         </div>
 
       </div>
     </section>
 
-    <!-- PROJECTS SECTION -->
+    <!-- ENGINEERING PROJECTS -->
     <section id="projects" class="container">
       <h2>Featured Engineering Projects</h2>
 
       <div class="grid">
 
+        <!-- FPGA PROJECT -->
         <article class="card">
-          <div class="tag">VERILOG · FPGA</div>
+
+          <div class="tag">
+            VERILOG · FPGA · XILINX VIVADO
+          </div>
 
           <h3>
-            RTL Design, Functional Verification
-            & FPGA Implementation
+            Programmable Digital Timer on FPGA
           </h3>
 
+          <img
+            class="project-image"
+            src="fpga-timer-board.jpg"
+            alt="Nexys4 DDR FPGA board with working seven-segment display"
+            loading="lazy"
+          >
+
           <p>
-            Designed Verilog RTL for a 4-bit ALU,
-            Moore and Mealy FSMs, registers, and
-            digital counters.
+            Designed a programmable digital timer
+            using Verilog HDL and Xilinx Vivado 2019.1
+            on a Nexys4 DDR Artix-7 FPGA board.
           </p>
 
           <p>
-            Implemented a 00–99 counter with
-            multiplexed seven-segment output
-            on an FPGA.
+            The design was developed in four stages,
+            beginning with a single-digit counter
+            and progressing to a programmable timer.
+          </p>
+
+          <div class="project-details">
+
+            <p>
+              <strong>Project A:</strong>
+              Implemented a modulo-10 counter,
+              1 Hz clock divider, and
+              seven-segment decoder.
+            </p>
+
+            <p>
+              <strong>Project B:</strong>
+              Extended the counter to display
+              00–99 using two decimal counters,
+              a multiplexer, and anode decoding.
+            </p>
+
+            <p>
+              <strong>Project C:</strong>
+              Added arithmetic and comparator
+              logic for automatic stopping at
+              a user-selected value from 00–63.
+            </p>
+
+            <p>
+              <strong>Project D:</strong>
+              Extended the STOP input to seven
+              bits and added pause/resume control.
+              Final hardware verification for
+              these enhancements is pending.
+            </p>
+
+          </div>
+
+          <p>
+            <strong>Hardware Verification:</strong>
+            Projects A, B, and C were implemented
+            and verified on the FPGA board.
           </p>
 
           <p>
-            Developed testbenches and analyzed
-            simulation waveforms to verify
-            arithmetic operations, FSM state
-            transitions, and reset behavior.
+            <strong>Tools:</strong>
+            Verilog HDL, Xilinx Vivado 2019.1,
+            Nexys4 DDR, Artix-7 FPGA
           </p>
+
         </article>
 
+        <!-- CMOS VLSI PROJECT -->
         <article class="card">
+
           <div class="tag">
             HSPICE · WAVEVIEW · CMOS
           </div>
 
           <h3>
-            CMOS VLSI Circuit Design &
-            Simulation
+            CMOS VLSI Circuit Design & Simulation
           </h3>
 
           <p>
             Designed and simulated transistor-level
-            CMOS circuits, including XOR gates,
-            a 4-to-1 multiplexer, and a five-stage
-            ring oscillator.
+            CMOS circuits using HSPICE.
           </p>
 
           <p>
-            Verified switching behavior through
-            transient analysis in HSPICE.
+            Implemented XOR gates,
+            a 4-to-1 multiplexer,
+            and a five-stage ring oscillator.
           </p>
 
           <p>
-            Measured a simulated ring oscillator
-            frequency of 2.728 GHz using
-            250 nm CMOS models.
+            Verified switching behavior
+            through transient analysis
+            and waveform inspection.
           </p>
+
+          <p>
+            The five-stage ring oscillator
+            produced a simulated frequency
+            of 2.728 GHz using 250 nm
+            CMOS transistor models.
+          </p>
+
+          <p>
+            <strong>Tools:</strong>
+            HSPICE, WaveView, CMOS Simulation
+          </p>
+
         </article>
 
+        <!-- SRAM PROJECT -->
         <article class="card">
+
           <div class="tag">
             LTSPICE · MATLAB · SRAM
           </div>
 
           <h3>
-            6T SRAM Failure Analysis Using
-            Neural Networks
+            6T SRAM Failure Analysis
+            Using Neural Networks
           </h3>
 
           <p>
-            Modeled a 6T SRAM cell in LTspice
-            and analyzed hold, read, and write
-            operations under transistor
-            threshold-voltage variations.
+            Modeled a six-transistor SRAM cell
+            in LTspice and analyzed hold,
+            read, and write operations.
           </p>
 
           <p>
-            Built a 100-sample dataset and
-            implemented a MATLAB neural network
-            using backpropagation to investigate
+            Investigated transistor
+            threshold-voltage variations
+            and their effects on SRAM
+            operating behavior.
+          </p>
+
+          <p>
+            Built a 100-sample dataset
+            and implemented a MATLAB
+            neural network using
+            backpropagation to study
             SRAM pass/fail classification.
           </p>
+
+          <p>
+            <strong>Tools:</strong>
+            LTspice, MATLAB, Neural Networks
+          </p>
+
         </article>
 
       </div>
     </section>
 
-    <!-- EXPERIENCE SECTION -->
+    <!-- EXPERIENCE -->
     <section id="experience" class="container">
       <h2>Professional Experience</h2>
 
       <div class="grid">
 
-        <div class="card experience-card">
+        <!-- Q-FLEX -->
+        <div class="card">
+
           <div class="tag">
             MAY 2026 – PRESENT
           </div>
@@ -486,9 +588,12 @@
             on prototype validation and
             electrical troubleshooting.
           </p>
+
         </div>
 
-        <div class="card experience-card">
+        <!-- SILICON MICROSYSTEMS -->
+        <div class="card">
+
           <div class="tag">
             JUL 2024 – JUL 2025
           </div>
@@ -504,9 +609,7 @@
 
           <p>
             Designed schematics and multilayer
-            PCB layouts in KiCad, considering
-            signal routing, power distribution,
-            and manufacturability.
+            PCB layouts using KiCad.
           </p>
 
           <p>
@@ -517,13 +620,17 @@
           </p>
 
           <p>
-            Performed board bring-up and debugging
-            using oscilloscopes, logic analyzers,
-            multimeters, and JTAG/SWD.
+            Performed board bring-up and hardware
+            debugging using oscilloscopes,
+            logic analyzers, multimeters,
+            and JTAG/SWD.
           </p>
+
         </div>
 
-        <div class="card experience-card">
+        <!-- BHEL -->
+        <div class="card">
+
           <div class="tag">
             SEP 2023 – OCT 2023
           </div>
@@ -544,25 +651,27 @@
             integration processes and
             engineering procedures.
           </p>
+
         </div>
 
       </div>
     </section>
 
-    <!-- CONTACT SECTION -->
+    <!-- CONTACT -->
     <section id="contact" class="container">
+
       <h2>Get in Touch</h2>
 
       <p>
         I'm interested in opportunities involving
-        digital hardware design, VLSI, FPGA,
-        and embedded systems engineering.
+        digital hardware design, VLSI,
+        FPGA development, and embedded systems.
       </p>
 
       <p>
         Feel free to reach out regarding
         engineering opportunities,
-        technical discussions, or projects.
+        projects, or technical discussions.
       </p>
 
       <div class="buttons">
@@ -592,7 +701,16 @@
           LinkedIn
         </a>
 
+        <a
+          class="btn secondary"
+          href="PRANUJ_PRASHANTH_RESUME.pdf"
+          download
+        >
+          Download Resume
+        </a>
+
       </div>
+
     </section>
 
   </main>
