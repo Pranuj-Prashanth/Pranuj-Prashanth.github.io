@@ -1,0 +1,831 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="6T SRAM failure classification under process variations using LTspice and a manually implemented MATLAB neural network. Project by Pranuj Prashanth.">
+
+  <title>6T SRAM & Neural Networks | Pranuj Prashanth</title>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #162238;
+      --text: #f1f5f9;
+      --muted: #a5b4c8;
+      --accent: #60a5fa;
+      --border: #29364c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    header {
+      background: #0e1729;
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    a:hover {
+      color: #93c5fd;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.2;
+      margin: 14px 0;
+    }
+
+    h2 {
+      font-size: 26px;
+      margin-top: 42px;
+    }
+
+    h3 {
+      margin: 8px 0;
+    }
+
+    p, li {
+      color: var(--muted);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+    }
+
+    .intro {
+      padding: 55px 0 25px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #2b3b54;
+      border-radius: 12px;
+      padding: 24px;
+      margin: 18px 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 18px;
+      border-radius: 10px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 23px;
+      color: white;
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .project-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 18px;
+      background: white;
+    }
+
+    .caption {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 8px 0 24px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    th {
+      color: var(--text);
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    .note {
+      background: var(--card);
+      padding: 16px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-block;
+      background: #2563eb;
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-top: 18px;
+    }
+
+    footer {
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding: 25px 0;
+      margin-top: 50px;
+    }
+
+    footer p {
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .intro {
+        padding-top: 35px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .stat {
+        padding: 14px;
+      }
+
+      .stat strong {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="container">
+      <strong>Pranuj Prashanth</strong>
+      <a href="index.html#projects">
+        Back to Projects
+      </a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- INTRODUCTION -->
+    <section class="intro">
+
+      <div class="eyebrow">
+        SRAM · LTSPICE · MATLAB · NEURAL NETWORKS
+      </div>
+
+      <h1>
+        6T SRAM Failure Classification
+        Under Process Variations
+      </h1>
+
+      <p>
+        A simulation-based project investigating
+        six-transistor SRAM stability under
+        transistor threshold-voltage variations,
+        using LTspice circuit analysis and
+        a manually implemented MATLAB neural network.
+      </p>
+
+      <div class="stats">
+
+        <div class="stat">
+          <strong>100</strong>
+          <span>Dataset samples</span>
+        </div>
+
+        <div class="stat">
+          <strong>6-12-1</strong>
+          <span>ANN architecture</span>
+        </div>
+
+        <div class="stat">
+          <strong>269</strong>
+          <span>Best training epoch</span>
+        </div>
+
+        <div class="stat">
+          <strong>33.33%</strong>
+          <span>Test accuracy</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- PROJECT OVERVIEW -->
+    <section>
+      <h2>Project Overview</h2>
+
+      <p>
+        The objective was to investigate whether
+        a multilayer artificial neural network
+        could classify SRAM cells as PASS or FAIL
+        based on transistor threshold-voltage
+        variation.
+      </p>
+
+      <p>
+        The workflow combined transistor-level
+        SRAM simulation in LTspice, dataset
+        preparation in Excel, and neural-network
+        training and testing in MATLAB.
+      </p>
+
+      <p>
+        The current work is a proof of concept:
+        the end-to-end workflow was implemented,
+        but the classifier requires further
+        improvement before practical use.
+      </p>
+    </section>
+
+    <!-- SRAM CIRCUIT -->
+    <section>
+      <h2>6T SRAM Circuit Design</h2>
+
+      <img
+        class="project-image"
+        src="sram-ltspice-schematic.png"
+        alt="Six-transistor SRAM circuit schematic in LTspice"
+        loading="lazy"
+      >
+
+      <p class="caption">
+        6T SRAM cell schematic implemented
+        and simulated in LTspice.
+      </p>
+
+      <p>
+        The SRAM cell contains two cross-coupled
+        CMOS inverters and two access transistors.
+        Together, these six devices create a
+        bistable circuit that stores one bit.
+      </p>
+
+      <div class="card">
+        <h3>Circuit Components</h3>
+
+        <p>
+          <strong>Pull-up PMOS:</strong>
+          Two transistors forming the upper
+          devices of the storage inverters.
+        </p>
+
+        <p>
+          <strong>Pull-down NMOS:</strong>
+          Two transistors forming the lower
+          devices of the storage inverters.
+        </p>
+
+        <p>
+          <strong>Access NMOS:</strong>
+          Two transistors controlled by
+          the wordline WL.
+        </p>
+
+        <p>
+          <strong>Storage nodes:</strong>
+          Q and QB.
+        </p>
+
+        <p>
+          <strong>Bitlines:</strong>
+          BL and BLB.
+        </p>
+      </div>
+    </section>
+
+    <!-- OPERATIONS -->
+    <section>
+      <h2>Hold, Read and Write Operations</h2>
+
+      <div class="card">
+        <h3>Hold Operation</h3>
+
+        <p>
+          When WL is LOW, the access
+          transistors are disabled
+          and the cross-coupled inverters
+          maintain the stored logic state.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Read Operation</h3>
+
+        <p>
+          When WL is asserted, the
+          access transistors connect
+          the storage nodes to BL and BLB.
+          The circuit is evaluated for
+          stability during read access.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Write Operation</h3>
+
+        <p>
+          The bitlines are driven to
+          complementary values while WL
+          is enabled, allowing the
+          internal storage state to change.
+        </p>
+      </div>
+    </section>
+
+    <!-- MODEL -->
+    <section>
+      <h2>Simulation Parameters</h2>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Memory cell</td>
+                <td>6T SRAM</td>
+              </tr>
+
+              <tr>
+                <td>Supply voltage</td>
+                <td>1.2 V</td>
+              </tr>
+
+              <tr>
+                <td>Nominal NMOS Vth</td>
+                <td>+0.4 V</td>
+              </tr>
+
+              <tr>
+                <td>Nominal PMOS Vth</td>
+                <td>-0.4 V</td>
+              </tr>
+
+              <tr>
+                <td>Variation parameter</td>
+                <td>Transistor threshold voltage</td>
+              </tr>
+
+              <tr>
+                <td>Simulation tool</td>
+                <td>LTspice</td>
+              </tr>
+            </tbody>
+
+          </table>
+        </div>
+      </div>
+
+      <p>
+        Each of the six transistors was assigned
+        an independent model name, allowing
+        threshold-voltage variation to be
+        controlled individually.
+      </p>
+    </section>
+
+    <!-- DATASET -->
+    <section>
+      <h2>Dataset Preparation</h2>
+
+      <p>
+        A dataset of 100 samples was prepared
+        for ANN training and testing.
+        Each sample contains six threshold-voltage
+        values and a corresponding PASS/FAIL
+        classification label.
+      </p>
+
+      <div class="card">
+        <h3>ANN Input Features</h3>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Transistor</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Vth_PD1</td>
+                <td>Left pull-down NMOS</td>
+              </tr>
+
+              <tr>
+                <td>Vth_PD2</td>
+                <td>Right pull-down NMOS</td>
+              </tr>
+
+              <tr>
+                <td>Vth_PG1</td>
+                <td>Left access NMOS</td>
+              </tr>
+
+              <tr>
+                <td>Vth_PG2</td>
+                <td>Right access NMOS</td>
+              </tr>
+
+              <tr>
+                <td>Vth_PU1</td>
+                <td>Left pull-up PMOS</td>
+              </tr>
+
+              <tr>
+                <td>Vth_PU2</td>
+                <td>Right pull-up PMOS</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p>
+        Stable circuit behavior was labeled
+        PASS, while unstable behavior was
+        labeled FAIL.
+      </p>
+    </section>
+
+    <!-- NEURAL NETWORK -->
+    <section>
+      <h2>MATLAB Neural Network</h2>
+
+      <p>
+        A multilayer artificial neural network
+        was implemented manually in MATLAB
+        because the Deep Learning Toolbox
+        was not available.
+      </p>
+
+      <p>
+        The implementation included
+        forward propagation, sigmoid
+        activation, binary cross-entropy
+        loss, backpropagation, and
+        gradient descent.
+      </p>
+
+      <div class="card">
+        <h3>ANN Configuration</h3>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Input neurons</td>
+                <td>6</td>
+              </tr>
+
+              <tr>
+                <td>Hidden neurons</td>
+                <td>12</td>
+              </tr>
+
+              <tr>
+                <td>Output neurons</td>
+                <td>1</td>
+              </tr>
+
+              <tr>
+                <td>Activation</td>
+                <td>Sigmoid</td>
+              </tr>
+
+              <tr>
+                <td>Learning rate</td>
+                <td>0.01</td>
+              </tr>
+
+              <tr>
+                <td>Maximum epochs</td>
+                <td>1000</td>
+              </tr>
+
+              <tr>
+                <td>Training split</td>
+                <td>70%</td>
+              </tr>
+
+              <tr>
+                <td>Validation split</td>
+                <td>15%</td>
+              </tr>
+
+              <tr>
+                <td>Testing split</td>
+                <td>15%</td>
+              </tr>
+
+              <tr>
+                <td>Early stopping patience</td>
+                <td>50</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINING RESULTS -->
+    <section>
+      <h2>Training and Validation Results</h2>
+
+      <img
+        class="project-image"
+        src="sram-ann-loss.png"
+        alt="MATLAB neural network training and validation loss graph"
+        loading="lazy"
+      >
+
+      <p class="caption">
+        Training and validation loss
+        from the MATLAB ANN implementation.
+      </p>
+
+      <p>
+        Training and validation losses were
+        monitored during optimization,
+        and the selected model was determined
+        using validation performance.
+      </p>
+
+      <p>
+        The reported best training epoch
+        was 269.
+      </p>
+    </section>
+
+    <!-- CLASSIFICATION -->
+    <section>
+      <h2>Actual vs Predicted Classification</h2>
+
+      <img
+        class="project-image"
+        src="sram-ann-predictions.png"
+        alt="MATLAB actual versus predicted SRAM PASS FAIL classifications"
+        loading="lazy"
+      >
+
+      <p class="caption">
+        Actual and predicted SRAM classes
+        on the test dataset.
+      </p>
+
+      <p>
+        The test results show that the
+        neural network produced binary
+        PASS/FAIL predictions, although
+        several samples were classified
+        incorrectly.
+      </p>
+    </section>
+
+    <!-- PERFORMANCE -->
+    <section>
+      <h2>Classification Performance</h2>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Test accuracy</td>
+                <td>33.33%</td>
+              </tr>
+
+              <tr>
+                <td>Precision</td>
+                <td>0.28571</td>
+              </tr>
+
+              <tr>
+                <td>Recall</td>
+                <td>0.28571</td>
+              </tr>
+
+              <tr>
+                <td>F1 score</td>
+                <td>0.28571</td>
+              </tr>
+
+              <tr>
+                <td>True positives</td>
+                <td>2</td>
+              </tr>
+
+              <tr>
+                <td>True negatives</td>
+                <td>3</td>
+              </tr>
+
+              <tr>
+                <td>False positives</td>
+                <td>5</td>
+              </tr>
+
+              <tr>
+                <td>False negatives</td>
+                <td>5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="note">
+        The ANN training and evaluation
+        pipeline was completed, but
+        the 33.33% test accuracy is
+        insufficient for reliable
+        SRAM failure prediction.
+        This work is presented as a
+        proof-of-concept implementation.
+      </div>
+    </section>
+
+    <!-- FUTURE WORK -->
+    <section>
+      <h2>Limitations and Future Improvements</h2>
+
+      <p>
+        The primary limitation is
+        classification performance,
+        potentially influenced by
+        the small dataset, class
+        distribution, feature quality,
+        and network hyperparameters.
+      </p>
+
+      <div class="card">
+        <h3>Planned Improvements</h3>
+
+        <ul>
+          <li>
+            Increase the number of SRAM
+            simulation samples.
+          </li>
+
+          <li>
+            Improve PASS/FAIL label quality
+            and class balance.
+          </li>
+
+          <li>
+            Explore other hidden-layer
+            sizes and learning rates.
+          </li>
+
+          <li>
+            Include additional
+            circuit-derived features.
+          </li>
+
+          <li>
+            Compare model predictions
+            against more LTspice cases.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- OUTCOME -->
+    <section>
+      <h2>Project Outcome</h2>
+
+      <p>
+        This project established a complete
+        simulation-to-classification workflow
+        integrating LTspice circuit analysis,
+        structured dataset generation,
+        and a manually coded neural network
+        in MATLAB.
+      </p>
+
+      <p>
+        It provided practical experience
+        in SRAM operation, device variability,
+        data preparation, backpropagation,
+        and evaluation of machine-learning
+        limitations in circuit analysis.
+      </p>
+
+      <a
+        class="btn"
+        href="index.html#projects"
+      >
+        Back to All Projects
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      © 2026 Pranuj Prashanth |
+      Electrical Engineering Portfolio
+    </p>
+  </footer>
+
+</body>
+</html>
