@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="Two-stage CMOS operational amplifier design and HSPICE verification by Pranuj Prashanth.">
+
+  <title>CMOS Operational Amplifier | Pranuj Prashanth</title>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #162238;
+      --text: #f1f5f9;
+      --muted: #a5b4c8;
+      --accent: #60a5fa;
+      --border: #29364c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    header {
+      background: #0e1729;
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.2;
+      margin: 14px 0;
+    }
+
+    h2 {
+      font-size: 26px;
+      margin-top: 42px;
+    }
+
+    h3 {
+      margin: 8px 0;
+    }
+
+    p, li {
+      color: var(--muted);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+    }
+
+    .intro {
+      padding: 55px 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #2b3b54;
+      border-radius: 12px;
+      padding: 24px;
+      margin: 18px 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 25px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 18px;
+      border-radius: 10px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      color: white;
+    }
+
+    .stat span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .project-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 15px;
+      background: white;
+    }
+
+    .caption {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 8px 0 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: white;
+      font-size: 14px;
+    }
+
+    td {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .note {
+      border-left: 3px solid var(--accent);
+      padding: 14px 18px;
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      color: white;
+      background: #2563eb;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    a:hover {
+      color: #93c5fd;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 25px 0;
+      margin-top: 50px;
+    }
+
+    footer p {
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .intro {
+        padding-top: 35px;
+      }
+
+      .stat {
+        padding: 13px;
+      }
+
+      .stat strong {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="container">
+      <strong>Pranuj Prashanth</strong>
+
+      <a href="index.html#projects">
+        Back to Projects
+      </a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- PROJECT INTRODUCTION -->
+    <section class="intro">
+
+      <div class="eyebrow">
+        ANALOG VLSI · HSPICE · 250 NM CMOS
+      </div>
+
+      <h1>
+        Fully Differential Two-Stage
+        CMOS Operational Amplifier
+      </h1>
+
+      <p>
+        Designed and simulated a fully differential
+        CMOS operational amplifier using
+        PrimeSim HSPICE and Generic 250 nm
+        transistor models.
+      </p>
+
+      <p>
+        The design focused on balancing
+        open-loop gain, unity-gain frequency,
+        power consumption, and stability
+        through transistor sizing and
+        bias optimization.
+      </p>
+
+      <div class="stats">
+
+        <div class="stat">
+          <strong>79.20 dB</strong>
+          <span>Open-loop gain</span>
+        </div>
+
+        <div class="stat">
+          <strong>9.85 MHz</strong>
+          <span>Unity-gain frequency</span>
+        </div>
+
+        <div class="stat">
+          <strong>86.89°</strong>
+          <span>Phase margin</span>
+        </div>
+
+        <div class="stat">
+          <strong>4.86 mW</strong>
+          <span>Power dissipation</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- PROJECT OVERVIEW -->
+    <section>
+
+      <h2>Project Overview</h2>
+
+      <p>
+        This project involved implementing
+        and optimizing a fully differential,
+        two-stage CMOS operational amplifier
+        based on a provided circuit topology.
+      </p>
+
+      <p>
+        The amplifier uses a cascoded
+        NMOS differential input stage,
+        PMOS common-source output stages,
+        and frequency compensation
+        capacitors.
+      </p>
+
+      <p>
+        Circuit performance was evaluated
+        using DC operating-point analysis
+        and small-signal AC simulations.
+      </p>
+
+    </section>
+
+    <!-- SPECIFICATIONS -->
+    <section>
+
+      <h2>Design Specifications</h2>
+
+      <div class="card">
+
+        <div class="table-wrap">
+          <table>
+
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Target</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>CMOS technology</td>
+                <td>Generic 250 nm</td>
+              </tr>
+
+              <tr>
+                <td>Supply voltage</td>
+                <td>2.5 V</td>
+              </tr>
+
+              <tr>
+                <td>Load capacitance</td>
+                <td>5 pF per output</td>
+              </tr>
+
+              <tr>
+                <td>Open-loop gain</td>
+                <td>70–80 dB</td>
+              </tr>
+
+              <tr>
+                <td>Unity-gain frequency</td>
+                <td>10 MHz</td>
+              </tr>
+
+              <tr>
+                <td>Power dissipation</td>
+                <td>5 mW</td>
+              </tr>
+
+              <tr>
+                <td>Phase margin</td>
+                <td>60°</td>
+              </tr>
+            </tbody>
+
+          </table>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CIRCUIT ARCHITECTURE -->
+    <section>
+
+      <h2>Circuit Architecture</h2>
+
+      <div class="card">
+
+        <h3>First Stage</h3>
+
+        <p>
+          The input stage consists of
+          an NMOS differential pair
+          with cascoded devices
+          to increase output resistance
+          and improve voltage gain.
+        </p>
+
+        <h3>Second Stage</h3>
+
+        <p>
+          PMOS common-source amplifier
+          stages provide additional gain
+          and drive the output loads.
+        </p>
+
+        <h3>Frequency Compensation</h3>
+
+        <p>
+          Two 2.5 pF compensation capacitors
+          are included to influence the
+          amplifier's frequency response
+          and stability.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- DESIGN OPTIMIZATION -->
+    <section>
+
+      <h2>Transistor Sizing and Bias Optimization</h2>
+
+      <p>
+        Initial bias settings produced
+        unsuitable output operating points,
+        with some transistors outside
+        the desired saturation region.
+      </p>
+
+      <p>
+        I adjusted device dimensions
+        and bias voltages through
+        iterative HSPICE simulations
+        to center the outputs near
+        the intended 1.25 V common-mode level.
+      </p>
+
+      <p>
+        The final fixed-bias circuit
+        produced approximately 1.2499 V
+        at both outputs, with all
+        13 MOSFETs reported in saturation
+        at the nominal operating point.
+      </p>
+
+    </section>
+
+    <!-- GAIN RESPONSE -->
+    <section>
+
+      <h2>Open-Loop Gain Analysis</h2>
+
+      <img
+        class="project-image"
+        src="cmos-opamp-gain.jpeg"
+        alt="HSPICE differential open-loop gain versus frequency"
+        loading="lazy"
+      >
+
+      <p class="caption">
+        Differential open-loop gain response
+        from HSPICE AC simulation.
+      </p>
+
+      <p>
+        The simulated low-frequency
+        differential gain was 79.1987 dB.
+      </p>
+
+      <p>
+        The gain decreased with increasing
+        frequency and crossed 0 dB
+        at approximately 9.8545 MHz.
+      </p>
+
+      <p>
+        The gain satisfied the specified
+        70–80 dB range, while the unity-gain
+        frequency was approximately
+        1.46% below the 10 MHz target.
+      </p>
+
+    </section>
+
+    <!-- PHASE RESPONSE -->
+    <section>
+
+      <h2>Phase Response and Stability</h2>
+
+      <img
+        class="project-image"
+        src="cmos-opamp-phase.jpeg"
+        alt="HSPICE differential phase response and phase margin"
+        loading="lazy"
+      >
+
+      <p class="caption">
+        Differential phase response
+        from HSPICE AC simulation.
+      </p>
+
+      <p>
+        At the unity-gain frequency,
+        the measured unwrapped
+        differential phase was
+        approximately -93.11 degrees.
+      </p>
+
+      <p>
+        This corresponds to a calculated
+        phase margin of approximately
+        86.89 degrees for the evaluated
+        differential loop.
+      </p>
+
+      <p>
+        The phase margin exceeded
+        the specified 60-degree target.
+        Common-mode loop stability
+        was not evaluated.
+      </p>
+
+    </section>
+
+    <!-- RESULTS -->
+    <section>
+
+      <h2>Simulation Results</h2>
+
+      <div class="card">
+
+        <div class="table-wrap">
+          <table>
+
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Target</th>
+                <th>Simulated</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>Gain</td>
+                <td>70–80 dB</td>
+                <td>79.1987 dB</td>
+              </tr>
+
+              <tr>
+                <td>Unity-gain frequency</td>
+                <td>10 MHz</td>
+                <td>9.8545 MHz</td>
+              </tr>
+
+              <tr>
+                <td>Power dissipation</td>
+                <td>5 mW</td>
+                <td>4.8640 mW</td>
+              </tr>
+
+              <tr>
+                <td>Phase margin</td>
+                <td>60°</td>
+                <td>86.8884°</td>
+              </tr>
+
+              <tr>
+                <td>Gain margin</td>
+                <td>Not specified</td>
+                <td>About 6.4 dB</td>
+              </tr>
+
+              <tr>
+                <td>Output DC voltage</td>
+                <td>1.25 V</td>
+                <td>1.2499 V</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+        </div>
+
+      </div>
+
+      <p>
+        The reported power consumption
+        was approximately 2.72%
+        below the 5 mW design target.
+      </p>
+
+    </section>
+
+    <!-- LIMITATIONS -->
+    <section>
+
+      <h2>Verification Scope and Limitations</h2>
+
+      <div class="note">
+        Results are from nominal
+        TT-corner simulations at 25°C.
+        Process-corner analysis, mismatch,
+        noise, slew-rate verification,
+        transient settling, and
+        post-layout extraction were
+        not performed.
+      </div>
+
+      <p>
+        The fixed-bias implementation
+        also exhibits sensitivity in
+        its common-mode operating point.
+        A practical implementation
+        would require further
+        common-mode control and
+        robustness analysis.
+      </p>
+
+    </section>
+
+    <!-- TOOLS -->
+    <section>
+
+      <h2>Tools and Technologies</h2>
+
+      <div class="card">
+
+        <p>
+          <strong>Simulation:</strong>
+          Synopsys PrimeSim HSPICE
+        </p>
+
+        <p>
+          <strong>Technology:</strong>
+          Generic 250 nm CMOS models
+        </p>
+
+        <p>
+          <strong>Analysis:</strong>
+          DC Operating-Point Analysis,
+          AC Frequency Response
+        </p>
+
+        <p>
+          <strong>Design Concepts:</strong>
+          Differential Amplifiers,
+          Cascoding, Transistor Sizing,
+          Frequency Compensation
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- CONCLUSION -->
+    <section>
+
+      <h2>Project Outcome</h2>
+
+      <p>
+        The project demonstrated the
+        design and simulation of a
+        two-stage differential CMOS amplifier
+        with gain within the specified range,
+        near-target bandwidth and power,
+        and a phase margin above 60 degrees.
+      </p>
+
+      <p>
+        It provided hands-on experience
+        balancing analog circuit
+        performance requirements through
+        transistor-level simulation and
+        iterative optimization.
+      </p>
+
+      <a
+        class="btn"
+        href="index.html#projects"
+      >
+        Back to All Projects
+      </a>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      © 2026 Pranuj Prashanth |
+      Electrical Engineering Portfolio
+    </p>
+  </footer>
+
+</body>
+</html>
