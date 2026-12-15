@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+        content="CMOS logic, inverter amplifier and ring oscillator design using HSPICE by Pranuj Prashanth.">
+
+  <title>CMOS Circuit Design | Pranuj Prashanth</title>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #162238;
+      --text: #f1f5f9;
+      --muted: #a5b4c8;
+      --accent: #60a5fa;
+      --border: #29364c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    header {
+      background: #0e1729;
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.2;
+      margin: 14px 0;
+    }
+
+    h2 {
+      font-size: 26px;
+      margin-top: 42px;
+    }
+
+    h3 {
+      margin: 8px 0;
+      color: var(--text);
+    }
+
+    p, li {
+      color: var(--muted);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+    }
+
+    .intro {
+      padding: 55px 0 25px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #2b3b54;
+      border-radius: 12px;
+      padding: 24px;
+      margin: 18px 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 10px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 21px;
+      color: white;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .project-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 18px;
+      background: white;
+    }
+
+    .caption {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .result-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+
+    .result-table th,
+    .result-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 12px;
+      text-align: left;
+    }
+
+    .result-table th {
+      color: var(--text);
+    }
+
+    .result-table td {
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .note {
+      background: var(--card);
+      padding: 16px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #2563eb;
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-top: 18px;
+    }
+
+    a:hover {
+      color: #93c5fd;
+    }
+
+    footer {
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding: 25px 0;
+      margin-top: 50px;
+    }
+
+    footer p {
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .intro {
+        padding-top: 35px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="container">
+      <strong>Pranuj Prashanth</strong>
+      <a href="index.html#projects">
+        Back to Projects
+      </a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- INTRODUCTION -->
+    <section class="intro">
+      <div class="eyebrow">
+        CMOS VLSI · HSPICE · WAVEVIEW
+      </div>
+
+      <h1>
+        CMOS Logic, Inverter Amplifier
+        & Ring Oscillator
+      </h1>
+
+      <p>
+        A collection of transistor-level
+        CMOS circuit designs developed and
+        simulated using HSPICE and
+        Generic 250 nm transistor models.
+      </p>
+
+      <p>
+        The project work covers logic-gate
+        implementation, signal selection,
+        inverter characteristics, and
+        oscillator behavior.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <strong>250 nm</strong>
+          <span>CMOS technology</span>
+        </div>
+
+        <div class="stat">
+          <strong>2.5 V</strong>
+          <span>Supply voltage</span>
+        </div>
+
+        <div class="stat">
+          <strong>2.728 GHz</strong>
+          <span>Simulated oscillator frequency</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section>
+      <h2>Project Overview</h2>
+
+      <p>
+        The objective was to develop
+        transistor-level CMOS circuits
+        and verify their behavior
+        using HSPICE transient simulations.
+      </p>
+
+      <p>
+        The circuits included a CMOS XOR gate,
+        a 4-to-1 multiplexer, an inverter
+        amplifier, and a five-stage
+        ring oscillator.
+      </p>
+    </section>
+
+    <!-- XOR -->
+    <section>
+      <h2>12-Transistor CMOS XOR Gate</h2>
+
+      <div class="card">
+        <p>
+          Implemented a 12-transistor CMOS
+          XOR circuit using PMOS and NMOS
+          transistor networks.
+        </p>
+
+        <p>
+          Simulated all four binary input
+          combinations and compared the
+          output against the XOR truth table.
+        </p>
+
+        <div class="table-wrap">
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>Input A</th>
+                <th>Input B</th>
+                <th>XOR Output</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>0</td><td>0</td><td>0</td>
+              </tr>
+              <tr>
+                <td>0</td><td>1</td><td>1</td>
+              </tr>
+              <tr>
+                <td>1</td><td>0</td><td>1</td>
+              </tr>
+              <tr>
+                <td>1</td><td>1</td><td>0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          The simulated output settled to
+          approximately 2.5 V for logic HIGH
+          and 0 V for logic LOW, consistent
+          with the expected truth table.
+        </p>
+      </div>
+    </section>
+
+    <!-- MULTIPLEXER -->
+    <section>
+      <h2>CMOS 4-to-1 Multiplexer</h2>
+
+      <div class="card">
+        <p>
+          Designed a transistor-level
+          4-to-1 multiplexer using CMOS
+          transmission-gate structures
+          and select-signal inverters.
+        </p>
+
+        <p>
+          Two select inputs determine which
+          of the four data inputs is
+          connected to the output.
+        </p>
+
+        <div class="table-wrap">
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>S1</th>
+                <th>S0</th>
+                <th>Selected Input</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr><td>0</td><td>0</td><td>D0</td></tr>
+              <tr><td>0</td><td>1</td><td>D1</td></tr>
+              <tr><td>1</td><td>0</td><td>D2</td></tr>
+              <tr><td>1</td><td>1</td><td>D3</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          HSPICE transient results verified
+          that the output followed the
+          selected input for all four
+          select combinations.
+        </p>
+      </div>
+    </section>
+
+    <!-- INVERTER -->
+    <section>
+      <h2>CMOS Inverter Amplifier</h2>
+
+      <p>
+        Designed and simulated a CMOS
+        inverter using PMOS and NMOS
+        devices with a 2.5 V supply.
+      </p>
+
+      <p>
+        Adjusted device sizing to obtain
+        an output close to the midpoint
+        when the input voltage was 1.25 V.
+      </p>
+
+      <img
+        class="project-image"
+        src="cmos-inverter-waveform.webp"
+        alt="HSPICE WaveView CMOS inverter input and output waveforms"
+        loading="lazy"
+      >
+
+      <p class="caption">
+        Transient input and output waveforms
+        from the CMOS inverter simulation.
+      </p>
+
+      <div class="card">
+        <h3>Measured Simulation Results</h3>
+
+        <div class="table-wrap">
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Expected Output</th>
+                <th>Simulated Output</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>0 V</td>
+                <td>2.5 V</td>
+                <td>2.5000 V</td>
+              </tr>
+
+              <tr>
+                <td>1.25 V</td>
+                <td>1.25 V</td>
+                <td>1.2318 V</td>
+              </tr>
+
+              <tr>
+                <td>2.5 V</td>
+                <td>0 V</td>
+                <td>Approximately 0 V</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p>
+        The simulated output demonstrated
+        the expected inverse relationship
+        for all three input conditions.
+        The midpoint error was approximately
+        18.2 mV.
+      </p>
+    </section>
+
+    <!-- RING OSCILLATOR -->
+    <section>
+      <h2>Five-Stage CMOS Ring Oscillator</h2>
+
+      <p>
+        Implemented five CMOS inverter
+        stages connected in a feedback loop
+        to produce periodic oscillation.
+      </p>
+
+      <p>
+        A startup current pulse was applied
+        in simulation to initiate oscillation.
+        Output voltages at five circuit nodes
+        were monitored through transient
+        analysis.
+      </p>
+
+      <img
+        class="project-image"
+        src="cmos-ring-oscillator.png"
+        alt="WaveView simulation of five-stage CMOS ring oscillator"
+        loading="lazy"
+      >
+
+      <p class="caption">
+        Simulated five-stage oscillator
+        waveforms showing periodic switching
+        and phase differences.
+      </p>
+
+      <div class="card">
+        <h3>Oscillator Simulation Results</h3>
+
+        <div class="table-wrap">
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Measured Value</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Number of stages</td>
+                <td>5</td>
+              </tr>
+
+              <tr>
+                <td>Supply voltage</td>
+                <td>2.5 V</td>
+              </tr>
+
+              <tr>
+                <td>Oscillation period</td>
+                <td>0.3665 ns</td>
+              </tr>
+
+              <tr>
+                <td>Oscillation frequency</td>
+                <td>2.728 GHz</td>
+              </tr>
+
+              <tr>
+                <td>Maximum output voltage</td>
+                <td>2.6722 V</td>
+              </tr>
+
+              <tr>
+                <td>Minimum output voltage</td>
+                <td>-0.1108 V</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p>
+        The measured period corresponds
+        to the simulated oscillation
+        frequency of approximately 2.728 GHz.
+        Transient overshoot and undershoot
+        were observed during switching.
+      </p>
+    </section>
+
+    <!-- TOOLS -->
+    <section>
+      <h2>Tools and Technologies</h2>
+
+      <div class="card">
+        <p>
+          <strong>Simulation:</strong>
+          PrimeSim HSPICE, WaveView
+        </p>
+
+        <p>
+          <strong>Technology:</strong>
+          Generic 250 nm CMOS Models
+        </p>
+
+        <p>
+          <strong>Design Concepts:</strong>
+          CMOS Logic, XOR Gates,
+          Multiplexers, Inverters,
+          Ring Oscillators
+        </p>
+
+        <p>
+          <strong>Analysis:</strong>
+          Transient Response, Switching
+          Characteristics, Oscillation Period,
+          Frequency Measurements
+        </p>
+      </div>
+    </section>
+
+    <!-- OUTCOME -->
+    <section>
+      <h2>Project Outcome</h2>
+
+      <p>
+        This collection of projects
+        developed practical experience
+        in transistor-level CMOS design,
+        HSPICE netlist development,
+        waveform interpretation,
+        and circuit verification.
+      </p>
+
+      <div class="note">
+        All reported results are from
+        transistor-level simulation using
+        generic process models. They are
+        not measurements from fabricated
+        integrated circuits.
+      </div>
+
+      <a class="btn"
+         href="index.html#projects">
+        Back to All Projects
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      © 2026 Pranuj Prashanth |
+      Electrical Engineering Portfolio
+    </p>
+  </footer>
+
+</body>
+</html>
