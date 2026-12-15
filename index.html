@@ -1,14 +1,14 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<head>
 
+<head>
   <meta charset="UTF-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
   <meta name="description"
-        content="Pranuj Prashanth - Electrical Engineer specializing in FPGA, RTL design, CMOS VLSI, analog circuit simulation, and embedded systems.">
+        content="Pranuj Prashanth - Electrical Engineering portfolio featuring FPGA, RTL design, CMOS VLSI, analog circuits, PCB design, embedded systems, and hardware validation.">
 
   <meta name="theme-color" content="#0b1120">
 
@@ -18,12 +18,12 @@
 
     :root {
       --bg: #0b1120;
-      --surface: #111b2e;
+      --surface: #101b2e;
       --card: #162238;
       --text: #f1f5f9;
       --muted: #a5b4c8;
       --accent: #60a5fa;
-      --accent-hover: #93c5fd;
+      --accent2: #93c5fd;
       --border: #29364c;
     }
 
@@ -49,7 +49,7 @@
     }
 
     a:hover {
-      color: var(--accent-hover);
+      color: var(--accent2);
     }
 
     img {
@@ -58,36 +58,36 @@
     }
 
     .container {
-      width: min(1100px, 100%);
+      width: min(1120px, 100%);
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* HEADER */
+    /* NAVIGATION */
 
     header {
-      background: rgba(14, 23, 41, 0.97);
-      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 100;
+      background: rgba(12, 20, 36, 0.97);
+      border-bottom: 1px solid var(--border);
     }
 
     nav {
-      min-height: 72px;
+      min-height: 75px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       padding-top: 12px !important;
       padding-bottom: 12px !important;
     }
 
     .logo {
-      font-size: 19px;
-      font-weight: 700;
       color: white;
+      font-size: 20px;
+      font-weight: bold;
     }
 
     .nav-links {
@@ -97,19 +97,20 @@
     }
 
     .nav-links a {
+      font-size: 13px;
       color: var(--muted);
-      font-size: 14px;
+      font-weight: 500;
     }
 
     .nav-links a:hover {
       color: white;
     }
 
-    /* GENERAL */
+    /* GENERAL SECTIONS */
 
     section {
-      padding: 76px 0;
-      scroll-margin-top: 100px;
+      padding: 75px 0;
+      scroll-margin-top: 105px;
     }
 
     .section-label {
@@ -117,8 +118,8 @@
       color: var(--accent);
       font-size: 12px;
       font-weight: bold;
-      text-transform: uppercase;
       letter-spacing: 1.8px;
+      text-transform: uppercase;
       margin-bottom: 10px;
     }
 
@@ -130,7 +131,7 @@
 
     .section-description {
       color: var(--muted);
-      max-width: 720px;
+      max-width: 770px;
       margin: 0 0 32px;
     }
 
@@ -141,7 +142,7 @@
     /* HERO */
 
     .hero {
-      padding: 110px 0 105px;
+      padding: 110px 0 100px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -149,16 +150,16 @@
       color: var(--accent);
       font-size: 13px;
       font-weight: bold;
-      letter-spacing: 2px;
+      letter-spacing: 1.7px;
       text-transform: uppercase;
     }
 
     h1 {
-      font-size: clamp(40px, 6vw, 66px);
-      line-height: 1.13;
-      letter-spacing: -1.5px;
-      max-width: 860px;
-      margin: 20px 0 24px;
+      font-size: clamp(40px, 6vw, 65px);
+      line-height: 1.15;
+      letter-spacing: -1.3px;
+      max-width: 900px;
+      margin: 20px 0 25px;
     }
 
     .highlight {
@@ -167,15 +168,21 @@
 
     .hero-description {
       font-size: 18px;
-      max-width: 740px;
-      margin-bottom: 28px;
+      max-width: 760px;
     }
+
+    .hero-subtext {
+      font-size: 15px;
+      margin-top: 18px;
+    }
+
+    /* BUTTONS */
 
     .buttons {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 28px;
+      margin-top: 30px;
     }
 
     .btn {
@@ -186,10 +193,12 @@
       border-radius: 8px;
       background: #2563eb;
       color: white;
-      font-weight: bold;
       font-size: 14px;
+      font-weight: bold;
       text-align: center;
-      transition: background 0.2s, transform 0.2s;
+      transition:
+        background 0.2s,
+        transform 0.2s;
     }
 
     .btn:hover {
@@ -213,12 +222,12 @@
     }
 
     .about-content p {
-      margin-bottom: 18px;
+      margin-bottom: 17px;
     }
 
     /* SKILLS */
 
-    .skills-section {
+    .alternate {
       background: var(--surface);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
@@ -226,20 +235,21 @@
 
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
       gap: 20px;
     }
 
     .skill-card {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 26px;
       border-radius: 12px;
+      padding: 25px;
     }
 
     .skill-card h3 {
-      font-size: 19px;
       margin: 0 0 12px;
+      font-size: 19px;
     }
 
     .skill-card p {
@@ -247,11 +257,12 @@
       margin: 0;
     }
 
-    /* PROJECTS */
+    /* FEATURED PROJECTS */
 
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
       gap: 24px;
     }
 
@@ -262,12 +273,14 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s, border-color 0.2s;
+      transition:
+        border-color 0.2s,
+        transform 0.2s;
     }
 
     .project-card:hover {
-      transform: translateY(-4px);
       border-color: var(--accent);
+      transform: translateY(-4px);
     }
 
     .project-image {
@@ -280,16 +293,16 @@
     }
 
     .project-body {
-      padding: 26px;
+      padding: 25px;
       display: flex;
       flex-direction: column;
-      flex-grow: 1;
+      flex: 1;
     }
 
     .project-tag {
+      color: var(--accent);
       font-size: 11px;
       font-weight: bold;
-      color: var(--accent);
       letter-spacing: 1px;
       text-transform: uppercase;
       margin-bottom: 10px;
@@ -298,7 +311,7 @@
     .project-body h3 {
       font-size: 22px;
       line-height: 1.35;
-      margin: 0 0 14px;
+      margin: 0 0 13px;
     }
 
     .project-body p {
@@ -308,19 +321,19 @@
 
     .project-highlights {
       list-style: none;
-      margin: 0 0 24px;
       padding: 0;
+      margin: 0 0 24px;
     }
 
     .project-highlights li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
       color: var(--muted);
       font-size: 13px;
-      padding: 7px 0;
-      border-bottom: 1px solid var(--border);
     }
 
     .project-highlights strong {
-      color: var(--text);
+      color: white;
     }
 
     .project-body .btn {
@@ -328,13 +341,57 @@
       margin-top: auto;
     }
 
-    /* EXPERIENCE */
+    /* ADDITIONAL PROJECTS */
 
-    .experience-section {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    .additional-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
+
+    .additional-card {
+      padding: 25px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .additional-card:hover {
+      border-color: var(--accent);
+    }
+
+    .additional-card h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    .additional-card p {
+      margin: 0 0 12px;
+      font-size: 14px;
+    }
+
+    .additional-tag {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: bold;
+      margin-bottom: 10px;
+      letter-spacing: 0.7px;
+    }
+
+    .additional-card ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+    }
+
+    .additional-card li {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    /* EXPERIENCE */
 
     .experience-list {
       display: grid;
@@ -351,9 +408,9 @@
     .experience-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
       flex-wrap: wrap;
-      gap: 10px;
+      align-items: flex-start;
+      gap: 12px;
     }
 
     .experience-card h3 {
@@ -365,56 +422,64 @@
       color: var(--accent);
       font-size: 14px;
       font-weight: bold;
-      margin: 5px 0 0;
+      margin: 6px 0 0;
     }
 
     .date {
-      font-size: 13px;
       color: var(--muted);
+      font-size: 13px;
     }
 
     .experience-card ul {
-      margin: 18px 0 0;
       padding-left: 20px;
+      margin: 18px 0 0;
     }
 
     .experience-card li {
       color: var(--muted);
-      margin-bottom: 9px;
       font-size: 14px;
+      margin-bottom: 10px;
     }
 
     /* EDUCATION */
 
+    .education-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
     .education-card {
       background: var(--card);
-      padding: 26px;
       border: 1px solid var(--border);
       border-radius: 12px;
+      padding: 26px;
     }
 
     .education-card h3 {
-      margin: 0 0 6px;
-      font-size: 21px;
+      font-size: 20px;
+      line-height: 1.4;
+      margin: 0 0 12px;
+    }
+
+    .education-card p {
+      font-size: 14px;
+      margin-bottom: 8px;
     }
 
     /* CONTACT */
 
-    .contact-section {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-    }
-
     .contact-description {
-      max-width: 700px;
+      max-width: 720px;
     }
 
     /* FOOTER */
 
     footer {
-      border-top: 1px solid var(--border);
       text-align: center;
-      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      padding: 25px 0;
     }
 
     footer p {
@@ -422,7 +487,7 @@
       margin: 0;
     }
 
-    /* MOBILE */
+    /* MOBILE RESPONSIVENESS */
 
     @media (max-width: 760px) {
 
@@ -433,7 +498,7 @@
 
       .nav-links {
         justify-content: center;
-        gap: 12px 16px;
+        gap: 12px 15px;
       }
 
       .hero {
@@ -445,7 +510,9 @@
       }
 
       .skills-grid,
-      .projects-grid {
+      .projects-grid,
+      .additional-grid,
+      .education-grid {
         grid-template-columns: 1fr;
       }
 
@@ -453,12 +520,12 @@
         height: 200px;
       }
 
-      .project-body {
-        padding: 22px;
-      }
-
-      .experience-card {
-        padding: 22px;
+      .project-body,
+      .skill-card,
+      .additional-card,
+      .experience-card,
+      .education-card {
+        padding: 21px;
       }
 
     }
@@ -469,18 +536,29 @@
         padding: 0 18px;
       }
 
+      h1 {
+        letter-spacing: -0.6px;
+      }
+
       .hero-description {
         font-size: 16px;
       }
 
       .btn {
-        padding: 12px 16px;
+        padding: 12px 17px;
       }
 
-      .project-body h3 {
-        font-size: 20px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
       }
 
+      .project-card,
+      .btn {
+        transition: none;
+      }
     }
 
   </style>
@@ -492,6 +570,7 @@
   <!-- NAVIGATION -->
 
   <header>
+
     <nav class="container">
 
       <a class="logo" href="#home">
@@ -499,63 +578,93 @@
       </a>
 
       <div class="nav-links">
+
         <a href="#about">About</a>
+
         <a href="#skills">Skills</a>
+
         <a href="#projects">Projects</a>
+
+        <a href="#additional">More Projects</a>
+
         <a href="#experience">Experience</a>
+
         <a href="#education">Education</a>
+
         <a href="#contact">Contact</a>
+
       </div>
 
     </nav>
+
   </header>
 
   <main>
 
-    <!-- HERO -->
+    <!-- HOME -->
 
     <section id="home" class="hero">
 
       <div class="container">
 
         <div class="hero-label">
-          Electrical Engineering · VLSI · FPGA
+          Electrical Engineering · FPGA · VLSI · Embedded
         </div>
 
         <h1>
-          Building and Verifying
+          Designing, Building &
           <span class="highlight">
-            Electronic Systems.
+            Verifying Hardware.
           </span>
         </h1>
 
         <p class="hero-description">
-          I'm Pranuj Prashanth, an M.S.
-          Electrical Engineering student at
-          California State University, Fullerton,
-          with experience in digital hardware
-          design, transistor-level CMOS simulation,
-          FPGA development, PCB design,
-          and embedded systems.
+          I'm Pranuj Prashanth, an M.S. Electrical
+          Engineering student at California State
+          University, Fullerton, with experience
+          in digital hardware design,
+          CMOS VLSI, FPGA development,
+          embedded firmware, PCB design,
+          and hardware validation.
+        </p>
+
+        <p class="hero-subtext">
+          My work spans transistor-level simulation,
+          RTL verification, embedded programming,
+          board bring-up, and electronic
+          system integration.
         </p>
 
         <div class="buttons">
 
           <a class="btn" href="#projects">
-            Explore Projects
+            Explore My Projects
           </a>
 
-          <a class="btn btn-secondary"
-             href="PRANUJ_PRASHANTH_RESUME.pdf"
-             download>
+          <a
+            class="btn btn-secondary"
+            href="PRANUJ_PRASHANTH_RESUME.pdf"
+            download
+          >
             Download Resume
           </a>
 
-          <a class="btn btn-secondary"
-             href="https://www.linkedin.com/in/pranuj-prashanth/"
-             target="_blank"
-             rel="noopener noreferrer">
+          <a
+            class="btn btn-secondary"
+            href="https://www.linkedin.com/in/pranuj-prashanth/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             LinkedIn
+          </a>
+
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/Pranuj-Prashanth"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
           </a>
 
         </div>
@@ -564,7 +673,7 @@
 
     </section>
 
-    <!-- ABOUT -->
+    <!-- ABOUT ME -->
 
     <section id="about">
 
@@ -581,35 +690,36 @@
         <div class="about-content">
 
           <p>
-            I am an Electrical Engineering
-            graduate student with a strong
-            interest in digital circuit design,
-            VLSI, analog circuits, and
-            embedded hardware development.
+            I am an Electrical Engineering graduate
+            student interested in semiconductor
+            design, digital circuits, analog VLSI,
+            FPGA development, and embedded
+            hardware systems.
           </p>
 
           <p>
-            My technical background includes
-            Verilog RTL design, FPGA implementation,
-            functional simulation, transistor-level
-            CMOS design using HSPICE, SRAM analysis,
-            PCB development, and ARM Cortex-M
-            microcontroller programming.
+            My academic projects include Verilog RTL
+            design and verification, FPGA-based digital
+            timers, CMOS logic circuits, a fully
+            differential operational amplifier,
+            and 6T SRAM stability analysis.
           </p>
 
           <p>
-            Through engineering projects and
-            professional experience, I have
-            worked on circuit simulation,
-            hardware bring-up, firmware development,
-            troubleshooting, and verification.
+            I also have industry experience with
+            embedded firmware development,
+            microcontroller programming,
+            PCB schematic capture and layout,
+            hardware bring-up, circuit debugging,
+            and prototype validation.
           </p>
 
           <p>
-            I am interested in opportunities where
-            I can apply these skills to hardware
-            design, validation, and semiconductor
-            engineering.
+            I enjoy working across both hardware
+            and software, from understanding
+            transistor-level circuit behavior
+            to testing complete electronic
+            systems in the laboratory.
           </p>
 
         </div>
@@ -618,9 +728,9 @@
 
     </section>
 
-    <!-- SKILLS -->
+    <!-- TECHNICAL SKILLS -->
 
-    <section id="skills" class="skills-section">
+    <section id="skills" class="alternate">
 
       <div class="container">
 
@@ -633,13 +743,16 @@
         </h2>
 
         <p class="section-description">
-          Hardware design, simulation,
-          software tools, and laboratory
-          experience developed through
-          coursework and engineering projects.
+          A combination of digital design,
+          analog circuit simulation,
+          embedded programming,
+          PCB development, and
+          engineering test experience.
         </p>
 
         <div class="skills-grid">
+
+          <!-- DIGITAL -->
 
           <div class="skill-card">
 
@@ -647,58 +760,106 @@
 
             <p>
               Verilog HDL, RTL Design,
-              FPGA Development,
-              Sequential Logic,
-              Counters, FSMs,
+              FPGA Development, Counters,
+              Registers, 4-bit ALU,
+              Moore and Mealy FSMs,
               Testbench Development,
-              Functional Simulation,
+              Functional Verification,
+              Waveform Analysis,
               Xilinx Vivado.
             </p>
 
           </div>
 
+          <!-- VLSI -->
+
           <div class="skill-card">
 
-            <h3>VLSI & Circuit Simulation</h3>
+            <h3>VLSI & Analog Circuits</h3>
 
             <p>
-              CMOS Circuit Design,
-              SRAM, Analog Circuits,
-              Transistor-Level Analysis,
-              HSPICE, LTspice,
-              WaveView, MATLAB,
-              Gain, Power and
-              Frequency Analysis.
+              CMOS Logic Design,
+              Differential Amplifiers,
+              Transistor-Level Simulation,
+              SRAM, Ring Oscillators,
+              HSPICE, LTspice, WaveView,
+              MATLAB, Gain Analysis,
+              Frequency Response,
+              Power and Delay Analysis.
             </p>
 
           </div>
 
+          <!-- EMBEDDED -->
+
           <div class="skill-card">
 
-            <h3>Embedded Systems</h3>
+            <h3>Embedded Systems & Firmware</h3>
 
             <p>
-              Embedded C, C, Python,
-              ARM Cortex-M,
-              STM32, LPC1768,
+              C, Embedded C, Python,
+              ARM Cortex-M, STM32,
+              LPC1768, Bare-Metal Firmware,
+              Device Drivers, Bootloaders,
               GPIO, UART, SPI, I2C,
-              CAN, Firmware Development,
-              Device Drivers.
+              CAN, ADC, PWM, DMA,
+              Timers and Interrupts.
             </p>
 
           </div>
 
+          <!-- PCB -->
+
           <div class="skill-card">
 
-            <h3>PCB & Hardware Testing</h3>
+            <h3>PCB Design & Hardware Testing</h3>
 
             <p>
-              KiCad, Schematic Design,
-              PCB Layout, Board Bring-Up,
+              KiCad, EasyEDA,
+              Schematic Capture,
+              2-Layer and Multilayer PCB Design,
+              Gerber Generation,
+              Board Bring-Up,
               Oscilloscope, Logic Analyzer,
               Multimeter, JTAG/SWD,
-              Circuit Debugging,
-              Hardware Validation.
+              Hardware Validation,
+              Fault Isolation, DFM.
+            </p>
+
+          </div>
+
+          <!-- SOFTWARE -->
+
+          <div class="skill-card">
+
+            <h3>Software & Development Tools</h3>
+
+            <p>
+              Linux, Windows,
+              Git, Shell Scripting,
+              MATLAB, Xilinx Vivado,
+              HSPICE, LTspice,
+              KiCad, MPLAB X,
+              Embedded Debugging Tools.
+            </p>
+
+          </div>
+
+          <!-- COMMUNICATION -->
+
+          <div class="skill-card">
+
+            <h3>Interfaces & System Integration</h3>
+
+            <p>
+              UART, SPI, I2C, CAN,
+              USB, GPIO, ADC, PWM,
+              Timers, Interrupts,
+              Hardware-Software Integration,
+              Peripheral Validation,
+              Sensor Interfaces,
+              Motor Control,
+              Prototype Troubleshooting.
             </p>
 
           </div>
@@ -709,7 +870,7 @@
 
     </section>
 
-    <!-- PROJECTS -->
+    <!-- FEATURED PROJECTS -->
 
     <section id="projects">
 
@@ -720,68 +881,65 @@
         </span>
 
         <h2 class="section-heading">
-          Featured Projects
+          Featured Technical Projects
         </h2>
 
         <p class="section-description">
-          Selected projects demonstrating
-          practical experience in digital design,
-          transistor-level VLSI simulation,
-          analog circuits, and memory analysis.
-          Select a project to explore
-          its technical implementation
-          and verification results.
+          Selected projects in FPGA design,
+          analog VLSI, CMOS circuit simulation,
+          and SRAM analysis. Each project
+          includes detailed technical information,
+          simulation results, and verification work.
         </p>
 
         <div class="projects-grid">
 
-          <!-- FPGA PROJECT -->
+          <!-- FPGA -->
 
           <article class="project-card">
 
             <img
               class="project-image"
               src="fpga-timer-board.jpg"
-              alt="FPGA digital timer on Nexys4 DDR board"
+              alt="Digital timer implemented on Nexys4 DDR FPGA board"
               loading="lazy"
             >
 
             <div class="project-body">
 
               <div class="project-tag">
-                Verilog · FPGA · Vivado
+                Verilog · FPGA · Xilinx Vivado
               </div>
 
               <h3>
-                Programmable Digital Timer
-                on FPGA
+                Programmable Digital Timer on FPGA
               </h3>
 
               <p>
-                Developed a modular Verilog
-                digital timer on the Nexys4 DDR
-                FPGA board, featuring counters,
+                Developed a modular Verilog-based
+                digital timer with counters,
                 clock division, seven-segment
                 display multiplexing, and
-                programmable stop control.
+                programmable stop functionality
+                on the Nexys4 DDR FPGA platform.
               </p>
 
               <ul class="project-highlights">
 
                 <li>
-                  <strong>Platform:</strong>
-                  Nexys4 DDR Artix-7 FPGA
+                  <strong>Hardware:</strong>
+                  Artix-7 FPGA
                 </li>
 
                 <li>
-                  <strong>Counter range:</strong>
+                  <strong>Counter:</strong>
                   00–99
                 </li>
 
                 <li>
                   <strong>Verification:</strong>
-                  Hardware confirmed for
-                  Projects A–C
+                  Projects A–C tested
+                  on hardware
                 </li>
 
               </ul>
@@ -794,7 +952,7 @@
 
           </article>
 
-          <!-- OPAMP PROJECT -->
+          <!-- OP AMP -->
 
           <article class="project-card">
 
@@ -808,7 +966,7 @@
             <div class="project-body">
 
               <div class="project-tag">
-                Analog VLSI · HSPICE · CMOS
+                Analog VLSI · HSPICE · 250 nm CMOS
               </div>
 
               <h3>
@@ -817,12 +975,12 @@
               </h3>
 
               <p>
-                Optimized and simulated a
-                two-stage fully differential
-                CMOS operational amplifier
-                using HSPICE, focusing on
-                gain, unity-gain frequency,
-                phase margin, and power.
+                Simulated and optimized a
+                two-stage CMOS operational
+                amplifier, focusing on
+                voltage gain, unity-gain frequency,
+                phase margin, biasing,
+                and power consumption.
               </p>
 
               <ul class="project-highlights">
@@ -838,7 +996,7 @@
                 </li>
 
                 <li>
-                  <strong>Power dissipation:</strong>
+                  <strong>Power:</strong>
                   4.86 mW
                 </li>
 
@@ -852,14 +1010,14 @@
 
           </article>
 
-          <!-- CMOS LOGIC PROJECT -->
+          <!-- CMOS LOGIC -->
 
           <article class="project-card">
 
             <img
               class="project-image"
               src="cmos-ring-oscillator.png"
-              alt="HSPICE five-stage CMOS ring oscillator simulation"
+              alt="HSPICE CMOS ring oscillator simulation waveform"
               loading="lazy"
             >
 
@@ -875,11 +1033,12 @@
               </h3>
 
               <p>
-                Designed and simulated CMOS
-                logic gates, a transmission-gate
-                multiplexer, an inverter amplifier,
-                and a five-stage ring oscillator
-                using transistor-level models.
+                Designed and simulated
+                transistor-level CMOS circuits,
+                including a 12-transistor XOR,
+                4-to-1 multiplexer, inverter
+                amplifier, and five-stage
+                ring oscillator.
               </p>
 
               <ul class="project-highlights">
@@ -890,13 +1049,13 @@
                 </li>
 
                 <li>
-                  <strong>Oscillator frequency:</strong>
-                  2.728 GHz (simulated)
+                  <strong>Oscillator:</strong>
+                  2.728 GHz simulated frequency
                 </li>
 
                 <li>
-                  <strong>Tools:</strong>
-                  HSPICE, WaveView
+                  <strong>Verification:</strong>
+                  HSPICE transient analysis
                 </li>
 
               </ul>
@@ -909,14 +1068,14 @@
 
           </article>
 
-          <!-- SRAM PROJECT -->
+          <!-- SRAM -->
 
           <article class="project-card">
 
             <img
               class="project-image"
               src="sram-ltspice-schematic.png"
-              alt="LTspice six-transistor SRAM circuit schematic"
+              alt="6T SRAM circuit implemented in LTspice"
               loading="lazy"
             >
 
@@ -927,17 +1086,17 @@
               </div>
 
               <h3>
-                6T SRAM Failure Analysis
+                6T SRAM Failure Classification
                 Using Neural Networks
               </h3>
 
               <p>
-                Developed an LTspice-to-MATLAB
-                workflow to investigate
-                SRAM behavior under
-                transistor threshold-voltage
-                variations and evaluate
-                ANN-based failure classification.
+                Modeled a 6T SRAM cell
+                under transistor threshold-voltage
+                variations and implemented a
+                MATLAB neural network
+                for proof-of-concept
+                PASS/FAIL classification.
               </p>
 
               <ul class="project-highlights">
@@ -948,14 +1107,13 @@
                 </li>
 
                 <li>
-                  <strong>ANN architecture:</strong>
-                  6–12–1
+                  <strong>Network:</strong>
+                  6–12–1 ANN
                 </li>
 
                 <li>
-                  <strong>Outcome:</strong>
-                  Proof of concept;
-                  33.33% test accuracy
+                  <strong>Test accuracy:</strong>
+                  33.33% (proof of concept)
                 </li>
 
               </ul>
@@ -974,10 +1132,241 @@
 
     </section>
 
-    <!-- EXPERIENCE -->
+    <!-- ADDITIONAL PROJECTS -->
 
-    <section id="experience"
-             class="experience-section">
+    <section id="additional" class="alternate">
+
+      <div class="container">
+
+        <span class="section-label">
+          Additional Engineering Work
+        </span>
+
+        <h2 class="section-heading">
+          Embedded Systems & Hardware Projects
+        </h2>
+
+        <p class="section-description">
+          Additional engineering projects
+          involving microcontrollers,
+          PCB design, sensing,
+          motor control, and
+          embedded system development.
+        </p>
+
+        <div class="additional-grid">
+
+          <!-- OLED -->
+
+          <article class="additional-card">
+
+            <div class="additional-tag">
+              STM32 · KICAD · SPI / I2C
+            </div>
+
+            <h3>
+              Digital OLED Gauge
+            </h3>
+
+            <p>
+              Designed a compact 40 × 40 mm
+              two-layer PCB using KiCad
+              and integrated an
+              STM32L4R9VIT6 ARM Cortex-M4
+              microcontroller for
+              real-time OLED visualization.
+            </p>
+
+            <ul>
+              <li>
+                PCB schematic, layout,
+                and signal routing.
+              </li>
+
+              <li>
+                Embedded C firmware for
+                GPIO, SPI/I2C, timers,
+                and interrupts.
+              </li>
+
+              <li>
+                Board bring-up, interface
+                testing, and firmware debugging.
+              </li>
+            </ul>
+
+          </article>
+
+          <!-- BMS -->
+
+          <article class="additional-card">
+
+            <div class="additional-tag">
+              EMBEDDED CONTROL · CAN · SPI
+            </div>
+
+            <h3>
+              Battery Management System
+            </h3>
+
+            <p>
+              Developed battery monitoring
+              and protection functionality
+              involving voltage, current,
+              temperature, and battery
+              state estimation.
+            </p>
+
+            <ul>
+              <li>
+                State-of-charge and
+                state-of-health estimation.
+              </li>
+
+              <li>
+                Cell balancing and
+                fault monitoring.
+              </li>
+
+              <li>
+                Over-voltage, under-voltage,
+                over-current, and thermal
+                protection logic.
+              </li>
+
+              <li>
+                CAN and SPI communication.
+              </li>
+            </ul>
+
+          </article>
+
+          <!-- ROBOTIC ARM -->
+
+          <article class="additional-card">
+
+            <div class="additional-tag">
+              ARDUINO · PWM · SENSORS
+            </div>
+
+            <h3>
+              Gesture-Controlled Robotic Arm
+            </h3>
+
+            <p>
+              Developed an embedded
+              motor-control system
+              that converts detected
+              hand gestures into
+              robotic arm movement.
+            </p>
+
+            <ul>
+              <li>
+                Motion-sensor interfacing
+                and signal filtering.
+              </li>
+
+              <li>
+                PWM-based servo control.
+              </li>
+
+              <li>
+                Wireless communication
+                and sensor calibration.
+              </li>
+            </ul>
+
+          </article>
+
+          <!-- SOLAR -->
+
+          <article class="additional-card">
+
+            <div class="additional-tag">
+              ARDUINO · ENERGY MONITORING
+            </div>
+
+            <h3>
+              Solar Energy Monitoring System
+            </h3>
+
+            <p>
+              Built an Arduino-based
+              system for measuring solar
+              energy parameters using
+              electrical sensors.
+            </p>
+
+            <ul>
+              <li>
+                Voltage and current sensing.
+              </li>
+
+              <li>
+                Real-time measurement
+                and data processing.
+              </li>
+
+              <li>
+                Sensor calibration
+                and filtering.
+              </li>
+            </ul>
+
+          </article>
+
+          <!-- RTL -->
+
+          <article class="additional-card">
+
+            <div class="additional-tag">
+              VERILOG · RTL · VERIFICATION
+            </div>
+
+            <h3>
+              Digital RTL Design & FSM Verification
+            </h3>
+
+            <p>
+              Developed and simulated
+              digital logic modules
+              using Verilog HDL,
+              focusing on correct
+              combinational and
+              sequential behavior.
+            </p>
+
+            <ul>
+              <li>
+                4-bit arithmetic logic unit.
+              </li>
+
+              <li>
+                Moore and Mealy state machines.
+              </li>
+
+              <li>
+                Registers and digital counters.
+              </li>
+
+              <li>
+                Testbench development
+                and waveform verification.
+              </li>
+            </ul>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- PROFESSIONAL EXPERIENCE -->
+
+    <section id="experience">
 
       <div class="container">
 
@@ -993,57 +1382,72 @@
 
           <!-- Q-FLEX -->
 
-          <div class="experience-card">
+          <article class="experience-card">
 
             <div class="experience-header">
 
               <div>
-                <h3>Electrical Engineer</h3>
+                <h3>
+                  Electrical Engineering
+                </h3>
+
                 <p class="company">
                   Q-FLEX Inc. · Fullerton, CA
                 </p>
               </div>
 
               <span class="date">
-                May 2026 – Present
+                2026
               </span>
 
             </div>
 
             <ul>
+
               <li>
-                Programmed firmware onto
-                prototype boards and performed
-                electrical validation and
-                hardware troubleshooting.
+                Programmed and flashed firmware
+                onto prototype electronic boards
+                and performed functional verification
+                and hardware troubleshooting.
               </li>
 
               <li>
-                Fabricated and inspected
-                flex and rigid-flex PCB
-                prototypes using laser
-                machining and multilayer
-                lamination processes.
+                Worked on flex and rigid-flex PCB
+                prototype manufacturing using
+                precision laser machining
+                and multilayer lamination.
               </li>
 
               <li>
-                Collaborated with engineering,
-                production, and quality teams
-                on prototype evaluation
-                and troubleshooting.
+                Inspected circuit layers for
+                dimensional accuracy and
+                manufacturing quality
+                against engineering specifications.
               </li>
+
+              <li>
+                Supported equipment troubleshooting,
+                prototype validation,
+                and engineering test activities
+                within an AS9100D-controlled
+                manufacturing environment.
+              </li>
+
             </ul>
 
-          </div>
+          </article>
 
           <!-- SILICON MICROSYSTEMS -->
 
-          <div class="experience-card">
+          <article class="experience-card">
 
             <div class="experience-header">
 
               <div>
-                <h3>Embedded Engineer</h3>
+                <h3>
+                  Embedded Engineer
+                </h3>
+
                 <p class="company">
                   Silicon Microsystems ·
                   Bengaluru, India
@@ -1057,41 +1461,56 @@
             </div>
 
             <ul>
+
               <li>
-                Designed electrical schematics
-                and multilayer PCB layouts
-                using KiCad.
+                Designed electrical schematics,
+                two-layer and multilayer PCB
+                layouts using KiCad,
+                including manufacturing-ready
+                Gerber outputs.
               </li>
 
               <li>
-                Developed Embedded C firmware
+                Developed Embedded C firmware,
+                bootloader functionality,
                 and peripheral drivers for
                 STM32 and LPC1768
                 ARM Cortex-M microcontrollers.
               </li>
 
               <li>
-                Performed board bring-up,
-                debugging, and hardware testing
-                using oscilloscopes,
-                logic analyzers, and
-                JTAG/SWD interfaces.
+                Worked with GPIO, UART, SPI,
+                I2C, CAN, ADC, PWM,
+                timers, and interrupts.
               </li>
+
+              <li>
+                Performed board bring-up,
+                hardware-software integration,
+                and debugging using oscilloscopes,
+                logic analyzers, multimeters,
+                and JTAG/SWD interfaces.
+              </li>
+
             </ul>
 
-          </div>
+          </article>
 
           <!-- BHEL -->
 
-          <div class="experience-card">
+          <article class="experience-card">
 
             <div class="experience-header">
 
               <div>
-                <h3>Electrical Engineer Intern</h3>
+                <h3>
+                  Engineering Intern —
+                  Solar Business Division
+                </h3>
+
                 <p class="company">
-                  Bharat Heavy Electricals
-                  Limited · Bengaluru, India
+                  Bharat Heavy Electricals Limited
+                  · Bengaluru, India
                 </p>
               </div>
 
@@ -1102,22 +1521,29 @@
             </div>
 
             <ul>
+
               <li>
-                Studied solar-product
-                manufacturing processes
-                and electrical system
-                integration workflows.
+                Studied industrial solar-product
+                manufacturing and electrical
+                system integration processes.
               </li>
 
               <li>
                 Analyzed quality-control
                 procedures and documented
-                engineering and
-                manufacturing practices.
+                engineering and production
+                workflows.
               </li>
+
+              <li>
+                Gained exposure to industrial
+                testing, manufacturing,
+                and functional specifications.
+              </li>
+
             </ul>
 
-          </div>
+          </article>
 
         </div>
 
@@ -1127,7 +1553,7 @@
 
     <!-- EDUCATION -->
 
-    <section id="education">
+    <section id="education" class="alternate">
 
       <div class="container">
 
@@ -1139,29 +1565,65 @@
           Education
         </h2>
 
-        <div class="education-card">
+        <div class="education-grid">
 
-          <h3>
-            Master of Science in
-            Electrical Engineering
-          </h3>
+          <div class="education-card">
 
-          <p class="company">
-            California State University,
-            Fullerton
-          </p>
+            <h3>
+              Master of Science in
+              Electrical Engineering
+            </h3>
 
-          <p>
-            Expected Graduation: May 2027
-          </p>
+            <p class="company">
+              California State University,
+              Fullerton
+            </p>
 
-          <p>
-            Academic focus includes
-            VLSI circuit design,
-            digital systems, FPGA development,
-            analog circuit simulation,
-            and neural networks.
-          </p>
+            <p>
+              August 2025 – Present
+            </p>
+
+            <p>
+              Expected Graduation: May 2027
+            </p>
+
+            <p>
+              Focus areas include VLSI,
+              digital design, FPGA,
+              analog circuit simulation,
+              and neural networks.
+            </p>
+
+          </div>
+
+          <div class="education-card">
+
+            <h3>
+              Bachelor of Engineering in
+              Electrical and Electronics Engineering
+            </h3>
+
+            <p class="company">
+              Bangalore Institute of Technology
+            </p>
+
+            <p>
+              June 2020 – June 2024
+            </p>
+
+            <p>
+              Bengaluru, India
+            </p>
+
+            <p>
+              Foundation in electrical
+              and electronic circuits,
+              embedded systems,
+              programming, and
+              engineering design.
+            </p>
+
+          </div>
 
         </div>
 
@@ -1171,7 +1633,7 @@
 
     <!-- CONTACT -->
 
-    <section id="contact" class="contact-section">
+    <section id="contact">
 
       <div class="container">
 
@@ -1185,43 +1647,52 @@
 
         <p class="contact-description">
           I am interested in opportunities
-          involving digital hardware design,
-          VLSI, FPGA, analog circuit design,
-          hardware validation, and embedded
-          systems engineering.
+          involving FPGA and digital design,
+          semiconductor engineering,
+          analog VLSI, embedded systems,
+          PCB development, and
+          electrical hardware validation.
         </p>
 
         <p>
-          Feel free to reach out for
+          Feel free to reach out regarding
           engineering opportunities,
-          technical discussions,
-          or project collaborations.
+          technical projects, or
+          professional collaborations.
         </p>
 
         <div class="buttons">
 
-          <a class="btn"
-             href="mailto:pranujp02@gmail.com">
+          <a
+            class="btn"
+            href="mailto:pranujp02@gmail.com"
+          >
             Email Me
           </a>
 
-          <a class="btn btn-secondary"
-             href="https://www.linkedin.com/in/pranuj-prashanth/"
-             target="_blank"
-             rel="noopener noreferrer">
+          <a
+            class="btn btn-secondary"
+            href="https://www.linkedin.com/in/pranuj-prashanth/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             LinkedIn
           </a>
 
-          <a class="btn btn-secondary"
-             href="https://github.com/Pranuj-Prashanth"
-             target="_blank"
-             rel="noopener noreferrer">
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/Pranuj-Prashanth"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             GitHub
           </a>
 
-          <a class="btn btn-secondary"
-             href="PRANUJ_PRASHANTH_RESUME.pdf"
-             download>
+          <a
+            class="btn btn-secondary"
+            href="PRANUJ_PRASHANTH_RESUME.pdf"
+            download
+          >
             Download Resume
           </a>
 
@@ -1236,6 +1707,7 @@
   <!-- FOOTER -->
 
   <footer>
+
     <div class="container">
 
       <p>
@@ -1244,6 +1716,7 @@
       </p>
 
     </div>
+
   </footer>
 
 </body>
