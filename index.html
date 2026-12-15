@@ -7,7 +7,7 @@
         content="width=device-width, initial-scale=1.0">
 
   <meta name="description"
-        content="Pranuj Prashanth | Electrical Engineering portfolio featuring RTL design, FPGA, CMOS VLSI, analog circuits, and embedded systems.">
+        content="Pranuj Prashanth - Electrical Engineering portfolio featuring RTL design, FPGA, CMOS VLSI, analog circuits, SRAM, and embedded systems.">
 
   <title>Pranuj Prashanth | Electrical Engineer</title>
 
@@ -647,7 +647,6 @@
             behavior across input transitions.
           </p>
 
-          <!-- INVERTER WAVEFORM -->
           <h3>CMOS Inverter Amplifier</h3>
 
           <img
@@ -658,68 +657,67 @@
           >
 
           <p class="image-caption">
-            Actual HSPICE WaveView transient
-            simulation of the CMOS inverter.
+            HSPICE transient simulation of the
+            CMOS inverter amplifier.
           </p>
 
           <p>
             Simulated a CMOS inverter amplifier
-            using 250 nm CMOS transistor models
-            and a 2.5 V supply.
+            using 250 nm CMOS models and
+            a 2.5 V supply.
           </p>
 
           <p>
             Verified the inverse input-output
-            relationship at three input levels:
-            0 V, 1.25 V, and 2.5 V.
+            relationship at 0 V, 1.25 V,
+            and 2.5 V inputs.
           </p>
 
           <div class="project-details">
 
             <p>
               <strong>Input 0 V:</strong>
-              Output approximately 2.5 V
+              Output approximately 2.5 V.
             </p>
 
             <p>
               <strong>Input 1.25 V:</strong>
-              Simulated output 1.2318 V
+              Simulated output 1.2318 V.
             </p>
 
             <p>
               <strong>Input 2.5 V:</strong>
-              Output approximately 0 V
+              Output approximately 0 V.
             </p>
 
           </div>
 
-          <!-- RING OSCILLATOR -->
           <h3>Five-Stage CMOS Ring Oscillator</h3>
 
           <img
             class="project-image"
             src="cmos-ring-oscillator.png"
-            alt="WaveView five-stage CMOS ring oscillator waveforms"
+            alt="WaveView five-stage ring oscillator simulation"
             loading="lazy"
           >
 
           <p class="image-caption">
-            Oscillation waveforms from five
-            inverter stages.
+            Transient simulation waveforms
+            from five inverter stages.
           </p>
 
           <p>
             Connected five CMOS inverter stages
-            in a feedback loop and performed
-            transient simulation to verify
+            in a feedback loop and used
+            transient analysis to verify
             sustained oscillation.
           </p>
 
           <div class="project-details">
 
             <p>
-              <strong>Oscillation frequency:</strong>
-              2.728 GHz (simulated)
+              <strong>Simulated frequency:</strong>
+              2.728 GHz
             </p>
 
             <p>
@@ -730,11 +728,6 @@
             <p>
               <strong>Supply voltage:</strong>
               2.5 V
-            </p>
-
-            <p>
-              <strong>Technology:</strong>
-              Generic 250 nm CMOS
             </p>
 
           </div>
@@ -751,7 +744,7 @@
         <article class="card">
 
           <div class="tag">
-            LTSPICE · MATLAB · SRAM
+            SRAM · LTSPICE · MATLAB · NEURAL NETWORKS
           </div>
 
           <h3>
@@ -760,33 +753,112 @@
           </h3>
 
           <p>
-            Modeled a six-transistor SRAM cell
-            in LTspice and analyzed hold,
-            read, and write operations.
+            Developed a simulation-based workflow
+            to investigate six-transistor SRAM
+            behavior under threshold-voltage
+            variations.
+          </p>
+
+          <h3>SRAM Circuit Design</h3>
+
+          <img
+            class="project-image"
+            src="sram-ltspice-schematic.png"
+            alt="6T SRAM cell schematic implemented in LTspice"
+            loading="lazy"
+          >
+
+          <p class="image-caption">
+            6T SRAM circuit schematic
+            implemented in LTspice.
           </p>
 
           <p>
-            Investigated the influence of
-            transistor threshold-voltage
-            variations on SRAM behavior.
+            Modeled two cross-coupled CMOS
+            inverters and two access transistors.
+            Analyzed hold, read, and write
+            operations using a 1.2 V supply.
           </p>
 
           <p>
-            Built a 100-sample dataset and
-            implemented a MATLAB neural network
-            using backpropagation to investigate
-            SRAM pass/fail classification.
+            Assigned independent transistor
+            threshold-voltage parameters
+            and prepared data labeled
+            PASS or FAIL.
           </p>
 
+          <h3>MATLAB Neural Network</h3>
+
           <p>
-            <strong>Project Scope:</strong>
-            Simulation-based proof of concept.
+            Implemented a multilayer
+            artificial neural network manually
+            in MATLAB using sigmoid activation,
+            binary cross-entropy,
+            backpropagation, and gradient descent.
+          </p>
+
+          <img
+            class="project-image"
+            src="sram-ann-loss.png"
+            alt="MATLAB ANN training and validation loss curves"
+            loading="lazy"
+          >
+
+          <p class="image-caption">
+            Training and validation loss
+            during neural network optimization.
+          </p>
+
+          <img
+            class="project-image"
+            src="sram-ann-predictions.png"
+            alt="Actual versus predicted SRAM classification results"
+            loading="lazy"
+          >
+
+          <p class="image-caption">
+            Actual versus predicted
+            PASS/FAIL classification.
+          </p>
+
+          <div class="results">
+
+            <div class="result">
+              <strong>100</strong>
+              <span>Dataset samples</span>
+            </div>
+
+            <div class="result">
+              <strong>6-12-1</strong>
+              <span>ANN architecture</span>
+            </div>
+
+            <div class="result">
+              <strong>269</strong>
+              <span>Best epoch</span>
+            </div>
+
+            <div class="result">
+              <strong>33.33%</strong>
+              <span>Test accuracy</span>
+            </div>
+
+          </div>
+
+          <p class="note">
+            Proof-of-concept research.
+            The complete LTspice-to-MATLAB
+            workflow was implemented, but
+            classification accuracy remains
+            limited. Additional data and
+            model refinement are needed
+            before practical use.
           </p>
 
           <p>
             <strong>Tools:</strong>
-            LTspice, MATLAB,
-            Neural Networks
+            LTspice, MATLAB, Excel,
+            Backpropagation, Neural Networks
           </p>
 
         </article>
@@ -858,8 +930,8 @@
           </p>
 
           <p>
-            Designed schematics and multilayer
-            PCB layouts using KiCad.
+            Designed schematics and
+            multilayer PCB layouts using KiCad.
           </p>
 
           <p>
