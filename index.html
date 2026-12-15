@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pranuj Prashanth - Electrical Engineering portfolio featuring RTL, FPGA, CMOS VLSI, and embedded systems.">
+  <title>Pranuj Prashanth | Electrical Engineer</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #162238;
+      --text: #f1f5f9;
+      --muted: #a5b4c8;
+      --accent: #60a5fa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+    .container { max-width: 1050px; margin: auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid #29364c;
+      padding: 20px 0;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo { font-size: 19px; font-weight: bold; }
+    nav a { color: var(--muted); margin-left: 16px; text-decoration: none; }
+    a:hover { color: var(--accent); }
+    .hero { padding: 100px 0 90px; }
+    .eyebrow { color: var(--accent); font-weight: bold; letter-spacing: 2px; }
+    h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.15; max-width: 800px; }
+    h2 { font-size: 30px; margin-bottom: 20px; }
+    p { color: var(--muted); }
+    .intro { max-width: 720px; font-size: 18px; }
+    .buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn {
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      color: white;
+      background: #2563eb;
+    }
+    .btn.secondary { background: #24344f; }
+    section { padding: 55px 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #2b3b54;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h3 { margin: 6px 0; }
+    .tag { color: var(--accent); font-size: 12px; font-weight: bold; }
+    footer { border-top: 1px solid #29364c; padding: 25px 0; text-align: center; }
+    footer p { font-size: 14px; }
+    @media(max-width: 600px) {
+      .hero { padding: 65px 0; }
+      nav a { margin-left: 0; margin-right: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <div class="logo">Pranuj Prashanth</div>
+    <div>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="container hero">
+    <div class="eyebrow">ELECTRICAL ENGINEERING</div>
+    <h1>Designing, simulating, and verifying digital hardware.</h1>
+    <p class="intro">
+      I'm Pranuj Prashanth, an M.S. Electrical Engineering student
+      at California State University, Fullerton, with experience
+      in RTL design, CMOS VLSI, FPGA development, and embedded systems.
+    </p>
+    <div class="buttons">
+      <a class="btn" href="#projects">Explore My Projects</a>
+      <a class="btn secondary" href="https://www.linkedin.com/in/pranuj-prashanth/">LinkedIn</a>
+    </div>
+  </div>
+
+  <section id="about" class="container">
+    <h2>About Me</h2>
+    <p>
+      My work combines digital circuit design, transistor-level
+      simulation, and embedded hardware development. I have worked
+      with Verilog HDL, Xilinx Vivado, HSPICE, LTspice, and ARM
+      Cortex-M microcontrollers through academic projects and
+      engineering experience.
+    </p>
+  </section>
+
+  <section id="skills" class="container">
+    <h2>Technical Skills</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Digital Design</h3>
+        <p>Verilog HDL, RTL Design, FPGA, FSMs, Testbenches, Vivado</p>
+      </div>
+      <div class="card">
+        <h3>VLSI & Simulation</h3>
+        <p>CMOS, SRAM, HSPICE, LTspice, WaveView, MATLAB</p>
+      </div>
+      <div class="card">
+        <h3>Embedded Hardware</h3>
+        <p>Embedded C, Python, STM32, LPC1768, PCB Design, JTAG/SWD</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="container">
+    <h2>Featured Projects</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="tag">VERILOG · FPGA</div>
+        <h3>RTL Design & Functional Verification</h3>
+        <p>Digital ALU, Moore and Mealy FSMs, registers, counters,
+        Verilog testbenches, and FPGA implementation.</p>
+      </article>
+
+      <article class="card">
+        <div class="tag">HSPICE · CMOS</div>
+        <h3>CMOS VLSI Circuit Design</h3>
+        <p>Transistor-level CMOS logic, multiplexers, and a
+        five-stage ring oscillator simulated at 2.728 GHz.</p>
+      </article>
+
+      <article class="card">
+        <div class="tag">LTSPICE · MATLAB</div>
+        <h3>6T SRAM Failure Analysis</h3>
+        <p>SRAM cell simulation and a proof-of-concept neural
+        network for classifying failures under process variations.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="container">
+    <h2>Get in Touch</h2>
+    <p>Interested in discussing engineering opportunities or projects?</p>
+    <div class="buttons">
+      <a class="btn" href="mailto:pranujp02@gmail.com">Email Me</a>
+      <a class="btn secondary" href="https://github.com/Pranuj-Prashanth">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Pranuj Prashanth · Electrical Engineering Portfolio</p>
+  </div>
+</footer>
+
+</body>
+</html>
